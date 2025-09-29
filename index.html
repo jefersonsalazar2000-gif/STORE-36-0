@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>J_A MEGA STORE 360</title>
+  <meta name="theme-color" content="#0B1220" />
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icons/icon-192x192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script>
+    // ----- AMAZON AFFILIATES DISCLAIMER -----
+    // Reemplaza con tu ID de afiliado (ejemplo: 'kaninosabioan-20')
+    window.AMAZON_TAG = 'kaninosabioan-20';
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <div class="logo"></div>
+        <div>
+          <h1>J_A MEGA STORE 360</h1>
+          <div class="meta">Artículos ganadores · Tecnología · Hogar · Mascotas</div>
+        </div>
+      </div>
+
+      <div class="search">
+        <input id="q" placeholder="Buscar productos..." autocomplete="off">
+        <button id="btnSearch" class="btn">Buscar</button>
+      </div>
+
+      <div class="toolbar">
+        <a class="btn amazon-btn" id="btnYoutube" href="http://www.youtube.com/@SABIDURIAANIMAL86" target="_blank" rel="noopener">
+          <span>▶</span> YouTube
+        </a>
+        <button class="btn secondary" id="btnAdmin">Admin</button>
+      </div>
+    </header>
+
+    <section id="adminPanel" class="admin-panel">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <input id="adminKey" placeholder="Clave admin (ej: 360)" style="padding:8px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:#e5e7eb;">
+        <button id="loginAdmin" class="btn">Entrar</button>
+        <button id="logoutAdmin" class="btn secondary hidden">Salir</button>
+      </div>
+      <div id="crud" class="hidden" style="margin-top:12px;">
+        <h3 style="margin:8px 0;">Nuevo / Editar producto</h3>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit,minmax(180px,1fr)); gap:8px;">
+          <input id="pId" placeholder="ID (vacío = nuevo)" style="padding:8px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:#e5e7eb;">
+          <input id="pTitle" placeholder="Título" style="padding:8px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:#e5e7eb;">
+          <input id="pPrice" placeholder="Precio (ej: 299.99)" style="padding:8px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:#e5e7eb;">
+          <input id="pImg" placeholder="URL imagen (https://...)" style="padding:8px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:#e5e7eb;">
+          <input id="pCat" placeholder="Categoría (ej: Tecnología)" style="padding:8px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:#e5e7eb;">
+          <input id="pASIN" placeholder="ASIN de Amazon (ej: B0...)" style="padding:8px; border-radius:10px; border:1px solid #334155; background:#0b1220; color:#e5e7eb;">
+        </div>
+        <div style="display:flex; gap:8px; margin-top:8px;">
+          <button id="saveProduct" class="btn">Guardar</button>
+          <button id="deleteProduct" class="btn secondary">Eliminar</button>
+          <button id="refresh" class="btn secondary">Refrescar</button>
+        </div>
+        <div class="meta" style="margin-top:6px;">Consejo: al actualizar imágenes, el sistema agrega ?v=timestamp para forzar que el teléfono vea la versión nueva.</div>
+      </div>
+    </section>
+
+    <section id="catalog" class="grid"></section>
+
+    <footer class="footer">
+      <div><strong>Aviso:</strong> Como Afiliado de Amazon, gano con las compras calificadas. Los precios y disponibilidad pueden cambiar.</div>
+    </footer>
+  </div>
+
+  <div id="installBanner" class="install-banner">
+    <div style="display:flex; gap:8px; align-items:center;">
+      <div class="logo"></div>
+      <div>
+        <div style="font-weight:800;">Instala MEGA STORE 360</div>
+        <div class="meta">Acceso rápido desde tu pantalla de inicio</div>
+      </div>
+      <button id="installBtn" class="btn">Instalar</button>
+      <button id="closeInstall" class="btn secondary">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+  <script src="app.js?v=1"></script>
+</body>
+</html>
